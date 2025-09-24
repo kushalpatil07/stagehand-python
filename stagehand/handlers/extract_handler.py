@@ -104,8 +104,9 @@ class ExtractHandler:
         else:
             schema = transformed_schema = DefaultExtractSchema
 
-        # Use inference to call the LLM
-        extraction_response = extract_inference(
+        import asyncio
+        extraction_response = await asyncio.to_thread(
+            extract_inference,
             instruction=instruction,
             tree_elements=output_string,
             schema=transformed_schema,

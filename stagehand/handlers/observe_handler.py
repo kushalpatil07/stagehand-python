@@ -73,8 +73,9 @@ class ObserveHandler:
         output_string = tree["simplified"]
         iframes = tree.get("iframes", [])
 
-        # use inference to call the llm
-        observation_response = observe_inference(
+        import asyncio
+        observation_response = await asyncio.to_thread(
+            observe_inference,
             instruction=instruction,
             tree_elements=output_string,
             llm_client=self.stagehand.llm,
