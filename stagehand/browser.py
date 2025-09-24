@@ -236,7 +236,7 @@ async def connect_local_browser(
                 logger.error(f"Failed to add cookies: {e}")
 
     # Apply stealth scripts
-    await apply_stealth_scripts(context, logger)
+    # await apply_stealth_scripts(context, logger)
 
     # Get the initial page (usually one is created by default)
     if context.pages:
@@ -298,7 +298,8 @@ async def apply_stealth_scripts(context: BrowserContext, logger: StagehandLogger
     })();
     """
     try:
-        await context.add_init_script(stealth_script)
+        pass
+        # await context.add_init_script(stealth_script)
     except Exception as e:
         logger.error(f"Failed to add stealth init script: {str(e)}")
 

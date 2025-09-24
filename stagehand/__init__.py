@@ -23,7 +23,11 @@ from .schemas import (
     ObserveResult,
 )
 
-__version__ = get_version("stagehand")
+# Replace it with:
+try:
+    __version__ = get_version("stagehand")
+except Exception:
+    __version__ = "dev"  # or any version string you want
 
 __all__ = [
     "Stagehand",
